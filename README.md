@@ -4,11 +4,6 @@ A proof-of-concept internal innovation tool showing how generative AI (RAG)
 can help chemical R&D scientists retrieve historical experiments, avoid
 duplicated work, and accelerate formulation development.
 
-> **Portfolio project** built to demonstrate applied GenAI architecture and
-> business framing for an AI Innovation Consultant (R&D & Chemicals) role.
-
----
-
 ## 1. Business Problem
 
 A global chemical company has accumulated years of laboratory reports,
@@ -28,11 +23,8 @@ tested formulations with high foam stability?"* in plain language and get an
 answer grounded in, and cited from, the company's own historical reports —
 never a hallucinated answer.
 
----
-
 ## 2. Architecture
 
-```
                        ┌─────────────────────────┐
                        │   data/reports/*.md      │
                        │  (20 R&D experiment      │
@@ -72,7 +64,6 @@ never a hallucinated answer.
                        │   Streamlit UI (chat,    │
                        │   sources, confidence)   │
                        └─────────────────────────┘
-```
 
 **Design decision — hybrid embeddings/generation split:** embeddings use a
 local `sentence-transformers` model (free, no API key, deterministic),
@@ -86,7 +77,6 @@ retrieval-grounded template response instead of crashing — so the whole
 app, including the Opportunity Explorer and Formulation Recommender, is
 always fully demoable.
 
----
 
 ## 3. Features
 
@@ -141,8 +131,6 @@ requirements.txt
 README.md
 .env.example
 ```
-
----
 
 ## 5. Installation
 
