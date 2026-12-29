@@ -4,7 +4,7 @@ A proof-of-concept internal innovation tool showing how generative AI (RAG)
 can help chemical R&D scientists retrieve historical experiments, avoid
 duplicated work, and accelerate formulation development.
 
-**Live demo:** [ecems-rd-knowledge-assistant.streamlit.app](https://ecems-rd-knowledge-assistant.streamlit.app). It runs without a language model and shows passages from the reports it found. The interface is available in English and German, the reports are in English.
+**Live demo:** [ecems-rd-knowledge-assistant.streamlit.app](https://ecems-rd-knowledge-assistant.streamlit.app). It runs without a language model and shows passages from the reports it found.
 
 ## 1. Business Problem
 

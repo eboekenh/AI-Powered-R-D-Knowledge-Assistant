@@ -5,7 +5,6 @@ import streamlit as st
 from rag.qa_chain import answer_question
 from rag.vector_store import get_embeddings_backend, get_report_count, get_vector_store
 from utils import config
-from utils.language import choose_language, is_german, t
 
 st.set_page_config(
     page_title="AI-Powered R&D Knowledge Assistant",
@@ -34,42 +33,39 @@ def _load_index():
 
 # --- Sidebar -----------------------------------------------------------
 with st.sidebar:
-    choose_language()
-    st.markdown(t("## 🧪 R&D Knowledge Assistant"))
-    st.caption(t("Prototype for chemical formulations R&D"))
-    if is_german():
-        st.caption("Die Berichte und die Antworten sind auf Englisch.")
+    st.markdown("## 🧪 R&D Knowledge Assistant")
+    st.caption("Internal Innovation Tool — Chemical Formulations R&D")
 
     st.divider()
-    st.subheader(t("Knowledge Base Status"))
+    st.subheader("Knowledge Base Status")
 
     try:
         _load_index()
         report_count = get_report_count()
-        st.metric(t("Indexed Reports"), report_count)
-        st.success(t("Vector database: **Online** (FAISS)"))
-        st.caption(t("Embeddings: {name}", name=get_embeddings_backend()))
+        st.metric("Indexed Reports", report_count)
+        st.success("Vector database: **Online** (FAISS)")
+        st.caption(f"Embeddings backend: {get_embeddings_backend()}")
     except Exception as exc:  # noqa: BLE001
-        st.error(t("Vector database failed to initialize: {error}", error=exc))
+        st.error(f"Vector database failed to initialize: {exc}")
         report_count = 0
 
     provider = config.resolved_provider()
     provider_labels = {
-        "openai": t("🟢 OpenAI (live)"),
-        "gemini": t("🟢 Gemini (live)"),
-        "mock": t("🟡 Demo mode (no API key)"),
+        "openai": "🟢 OpenAI (live)",
+        "gemini": "🟢 Gemini (live)",
+        "mock": "🟡 Demo mode (no API key)",
     }
-    st.info(t("Language model: {name}", name=provider_labels.get(provider, provider)))
+    st.info(f"LLM backend: {provider_labels.get(provider, provider)}")
 
     st.divider()
-    st.subheader(t("💡 Sample Questions"))
+    st.subheader("💡 Sample Questions")
     for q in SAMPLE_QUESTIONS:
         if st.button(q, use_container_width=True, key=f"sample_{q}"):
             st.session_state.pending_question = q
 
     st.divider()
-    with st.expander(t("⚙️ System Architecture Overview")):
-        st.markdown(t(
+    with st.expander("⚙️ System Architecture Overview"):
+        st.markdown(
             """
 **Retrieval-Augmented Generation (RAG) Pipeline**
 
@@ -84,17 +80,17 @@ with st.sidebar:
 The assistant answers **only** from retrieved company documents and never
 fabricates data outside the retrieved context.
             """
-        ))
+        )
 
     st.divider()
-    st.caption(t("Pages: Knowledge Assistant · AI Opportunity Explorer · Formulation Recommendation"))
+    st.caption("Pages: Knowledge Assistant · AI Opportunity Explorer · Formulation Recommendation")
 
 # --- Main: Chat interface -------------------------------------------------
-st.title(t("AI-Powered R&D Knowledge Assistant"))
-st.caption(t(
+st.title("AI-Powered R&D Knowledge Assistant")
+st.caption(
     "Ask natural-language questions about past chemical formulation experiments. "
     "Answers are grounded in your company's historical R&D reports, with sources cited."
-))
+)
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
@@ -102,19 +98,19 @@ for message in st.session_state.messages:
         if message["role"] == "assistant" and message.get("result"):
             result = message["result"]
             conf_pct = int(result.confidence * 100)
-            conf_label = t("High" if conf_pct >= 70 else "Medium" if conf_pct >= 40 else "Low")
-            st.progress(min(conf_pct, 100), text=t("Retrieval confidence: {label} ({percent}%)", label=conf_label, percent=conf_pct))
+            conf_label = "High" if conf_pct >= 70 else "Medium" if conf_pct >= 40 else "Low"
+            st.progress(min(conf_pct, 100), text=f"Retrieval confidence: {conf_label} ({conf_pct}%)")
 
             if result.sources:
-                with st.expander(t("📄 Source Documents ({n})", n=len(result.sources))):
+                with st.expander(f"📄 Source Documents ({len(result.sources)})"):
                     for src in result.sources:
                         st.markdown(
                             f"**{src.report_id}** — {src.project_name}  \n"
-                            f"*{t('Category')}:* {src.category} · *{t('Similarity')}:* {src.similarity:.2f}"
+                            f"*Category:* {src.category} · *Similarity:* {src.similarity:.2f}"
                         )
                         st.code(src.text, language="markdown")
 
-question = st.chat_input(t("Ask about past experiments, ingredients, or results..."))
+question = st.chat_input("Ask about past experiments, ingredients, or results...")
 if st.session_state.pending_question:
     question = st.session_state.pending_question
     st.session_state.pending_question = None
@@ -125,19 +121,19 @@ if question:
         st.markdown(question)
 
     with st.chat_message("assistant"):
-        with st.spinner(t("Retrieving relevant experiments and generating answer...")):
+        with st.spinner("Retrieving relevant experiments and generating answer..."):
             result = answer_question(question)
         st.markdown(result.answer)
         conf_pct = int(result.confidence * 100)
-        conf_label = t("High" if conf_pct >= 70 else "Medium" if conf_pct >= 40 else "Low")
-        st.progress(min(conf_pct, 100), text=t("Retrieval confidence: {label} ({percent}%)", label=conf_label, percent=conf_pct))
+        conf_label = "High" if conf_pct >= 70 else "Medium" if conf_pct >= 40 else "Low"
+        st.progress(min(conf_pct, 100), text=f"Retrieval confidence: {conf_label} ({conf_pct}%)")
 
         if result.sources:
-            with st.expander(t("📄 Source Documents ({n})", n=len(result.sources))):
+            with st.expander(f"📄 Source Documents ({len(result.sources)})"):
                 for src in result.sources:
                     st.markdown(
                         f"**{src.report_id}** — {src.project_name}  \n"
-                        f"*{t('Category')}:* {src.category} · *{t('Similarity')}:* {src.similarity:.2f}"
+                        f"*Category:* {src.category} · *Similarity:* {src.similarity:.2f}"
                     )
                     st.code(src.text, language="markdown")
 
