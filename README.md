@@ -6,6 +6,8 @@ duplicated work, and accelerate formulation development.
 
 **Live demo:** [ecems-rd-knowledge-assistant.streamlit.app](https://ecems-rd-knowledge-assistant.streamlit.app). It runs without a language model and shows passages from the reports it found.
 
+> **Demo asleep?** Streamlit puts the app to sleep after 12 hours without visitors. Click **"Yes, get this app back up!"** and it opens after a short wait.
+
 ## 1. Business Problem
 
 A global chemical company has accumulated years of laboratory reports,
